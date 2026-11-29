@@ -5,21 +5,21 @@ const sceneData = {
   bedroom: {
     name: 'sunlit bedroom', input: 'bedroom-input',
     edits: [
-      ['reconstruction','Reconstruction','Reconstructed scene','Explicit geometry, materials, and lighting. Ready to edit.'],
-      ['clay','White model','White model','Inspect the recovered scene geometry without the original materials.'],
-      ['blinds','Half-close the blinds','Geometry edit','Rotate the blinds and observe the resulting pattern of light and shadow.'],
-      ['painting','Insert a painting','Object insertion','Add a painting to the wall of the reconstructed scene.'],
-      ['neon','Cyberpunk lighting','Relighting','Change the illumination to cyan and magenta in the same reconstructed space.']
+      ['reconstruction','Reconstruction','RECONSTRUCTED SCENE','Explicit geometry, materials, and lighting. Ready to edit.'],
+      ['clay','White model','WHITE MODEL','Inspect the recovered scene geometry without the original materials.'],
+      ['blinds','Half-close the blinds','GEOMETRY EDIT','Rotate the blinds and observe the resulting pattern of light and shadow.'],
+      ['painting','Insert a painting','OBJECT INSERTION','Add a painting to the wall of the reconstructed scene.'],
+      ['neon','Cyberpunk lighting','RELIGHTING','Change the illumination to cyan and magenta in the same reconstructed space.']
     ]
   },
   winter: {
     name: 'winter still life', input: 'winter-input',
     edits: [
-      ['reconstruction','Reconstruction','Reconstructed scene','An executable tabletop scene with explicit objects, materials, and light.'],
-      ['clay','White model','White model','Inspect the geometry behind the winter tabletop composition.'],
-      ['glass','Make the desk glass','Material edit','Change the desktop material and render its reflection and transmission.'],
-      ['globe','Add a crystal ball','Object insertion','Insert a crystal ball with colored illumination into the reconstructed scene.'],
-      ['textures','Vivid textures','Texture edit','Replace surface textures while preserving an editable scene.']
+      ['reconstruction','Reconstruction','RECONSTRUCTED SCENE','An executable tabletop scene with explicit objects, materials, and light.'],
+      ['clay','White model','WHITE MODEL','Inspect the geometry behind the winter tabletop composition.'],
+      ['glass','Make the desk glass','MATERIAL EDIT','Change the desktop material and render its reflection and transmission.'],
+      ['globe','Add a crystal ball','OBJECT INSERTION','Insert a crystal ball with colored illumination into the reconstructed scene.'],
+      ['textures','Vivid textures','TEXTURE EDIT','Replace surface textures while preserving an editable scene.']
     ]
   }
 };
@@ -33,10 +33,10 @@ function setEdit(editKey) {
   $('#scene-caption').textContent = edit[3];
   $$('#edit-buttons button').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.edit === editKey)));
 }
-$$('button[data-scene]').forEach((button) => button.addEventListener('click', () => {
+$$('[data-scene]').forEach((button) => button.addEventListener('click', () => {
   currentScene = button.dataset.scene;
   const scene = sceneData[currentScene];
-  $$('button[data-scene]').forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+  $$('[data-scene]').forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
   $('#scene-input').src = `assets/${scene.input}.webp`;
   $('#scene-input').alt = `Input image of the ${scene.name}`;
   $('#edit-buttons').replaceChildren(...scene.edits.map(([key, label]) => {
