@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <!-- Figure 6 annotations, positioned against the original 640 × 480 renders. -->
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 7 3.5 0 7Z" fill="#ffff00"/>
+    </marker>
+    <style>
+      .label { fill: #ffff00; font: italic 32px 'Linux Libertine', Georgia, serif; paint-order: stroke; stroke: #202000; stroke-width: 1px; stroke-opacity: .35; }
+      .pointer { fill: none; stroke: #ffff00; stroke-width: 2.5; marker-end: url(#arrow); }
+      .outline { fill: none; stroke: #ffff00; stroke-width: 2; }
+    </style>
+  </defs>
+  <symbol id="evidence" viewBox="0 0 640 480">
+    <text class="label" x="104" y="220">Wrong layout</text>
+    <path class="pointer" d="M185 190 189 146"/>
+    <text class="label" x="307" y="297">Missing light</text>
+    <path class="pointer" d="M416 265 427 222"/>
+  </symbol>
+  <symbol id="geometry" viewBox="0 0 640 480">
+    <text class="label" x="349" y="262">Missing light</text>
+    <path class="pointer" d="M459 230 472 184"/>
+  </symbol>
+  <symbol id="lighting" viewBox="0 0 640 480">
+    <rect class="outline" x="163" y="25" width="61" height="89"/>
+    <text class="label" x="66" y="155">Wrong light shape</text>
+    <text class="label" x="351" y="251">Missing light</text>
+    <path class="pointer" d="M461 220 470 179"/>
+  </symbol>
+  <symbol id="memory" viewBox="0 0 640 480">
+    <text class="label" x="330" y="251">Missing light</text>
+    <path class="pointer" d="M440 220 447 179"/>
+  </symbol>
+</svg>

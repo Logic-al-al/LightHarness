@@ -222,6 +222,9 @@ export function createViewer() {
       message.textContent = ''; pane.stage.classList.add('is-ready'); pane.stage.dataset.ready = 'true';
       $(`#model-download-${pane.key}`).hidden = false; return;
     }
+    pane.stage.classList.remove('is-ready');
+    delete pane.stage.dataset.ready;
+    $(`#model-download-${pane.key}`).hidden = true;
     message.textContent = `Loading ${names[method]} scene…`;
     const metadata = await fetch(new URL(`${id}.json`, modelBase), { signal });
     if (!metadata.ok) throw new Error(`Model metadata unavailable (${metadata.status})`);
@@ -268,7 +271,8 @@ export function createViewer() {
     const token = ++generation;
     controller?.abort(); controller = new AbortController();
     const row = $('#model-scene').value, baseline = $('#model-baseline').value;
-    const button = $('#load-models'); button.disabled = true;
+    const button = $('#load-models'); button.disabled = true; button.textContent = 'Loading 3D…';
+    for (const id of ['model-reset','model-frame','model-left','model-right']) $(`#${id}`).disabled = true;
     $('#model-status').textContent = 'Loading scene geometry. Larger outdoor models may take a little longer.';
     const results = await Promise.allSettled([
       loadPane(panes[0], row, 'ours', token, controller.signal),
@@ -286,15 +290,12 @@ export function createViewer() {
       }
     });
     resetBoth();
-    button.disabled = false; button.textContent = failures.length ? 'Retry 3D viewer' : 'Reload models';
-    for (const id of ['model-reset','model-frame','model-left','model-right']) $(`#${id}`).disabled = !panes.some((p) => p.model);
-    $('#model-status').textContent = failures.length ? failures.join(' · ') : `Ready · ${$('#model-scene').selectedOptions[0].textContent} · LightHarness & ${names[baseline]}. Focus either canvas to use ← / → and + / −.`;
+    button.disabled = false; button.textContent = failures.length ? 'Retry 3D viewer' : 'Reset view';
+    for (const id of ['model-reset','model-frame','model-left','model-right']) $(`#${id}`).disabled = !panes.some((p) => p.stage.dataset.ready === 'true');
+    $('#model-status').textContent = failures.length ? failures.join(' · ') : `Ready · ${$('#model-scene').selectedOptions[0].textContent} · LightHarness & ${names[baseline]}`;
     document.dispatchEvent(new CustomEvent('modelsloaded', { detail: { row, baseline, failures } }));
   }
 
-  const handleChange = () => { load().catch((error) => { $('#model-status').textContent = error.message; }); };
-  $('#model-scene').addEventListener('change', handleChange);
-  $('#model-baseline').addEventListener('change', handleChange);
   $('#model-display').addEventListener('change', () => panes.forEach(applyDisplay));
   $('#model-cutaway').addEventListener('change', () => panes.forEach(applyDisplay));
   $('#model-sync').addEventListener('change', () => { if ($('#model-sync').checked && panes[0].meta) syncNavigation(panes[0]); });
