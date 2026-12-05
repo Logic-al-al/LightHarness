@@ -1,6 +1,30 @@
 'use strict';
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
+
+// Native controls stay available even without JavaScript; the poster button is an enhancement.
+const overviewVideo = $('#overview-video');
+const overviewPlay = $('#overview-play');
+overviewVideo.controls = false;
+overviewVideo.tabIndex = -1;
+overviewPlay.hidden = false;
+overviewPlay.addEventListener('click', async () => {
+  overviewVideo.controls = true;
+  overviewVideo.tabIndex = 0;
+  try {
+    await overviewVideo.play();
+    overviewVideo.focus({preventScroll: true});
+  } catch {
+    overviewPlay.hidden = false;
+    // The native player and direct video link remain available if playback is blocked.
+  }
+});
+overviewVideo.addEventListener('play', () => { overviewPlay.hidden = true; });
+overviewVideo.addEventListener('ended', () => {
+  $('#overview-play-label').textContent = 'Replay overview';
+  overviewPlay.hidden = false;
+});
+
 const sceneData = {
   bedroom: {
     name: 'sunlit bedroom', input: 'bedroom-input',
