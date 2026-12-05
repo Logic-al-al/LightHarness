@@ -33,10 +33,10 @@ function setEdit(editKey) {
   $('#scene-caption').textContent = edit[3];
   $$('#edit-buttons button').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.edit === editKey)));
 }
-$$('[data-scene]').forEach((button) => button.addEventListener('click', () => {
+$$('.segmented button[data-scene]').forEach((button) => button.addEventListener('click', () => {
   currentScene = button.dataset.scene;
   const scene = sceneData[currentScene];
-  $$('[data-scene]').forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+  $$('.segmented button[data-scene]').forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
   $('#scene-input').src = `assets/${scene.input}.webp`;
   $('#scene-input').alt = `Input image of the ${scene.name}`;
   $('#edit-buttons').replaceChildren(...scene.edits.map(([key, label]) => {
