@@ -21,7 +21,7 @@ overviewPlay.addEventListener('click', async () => {
 });
 overviewVideo.addEventListener('play', () => { overviewPlay.hidden = true; });
 overviewVideo.addEventListener('ended', () => {
-  $('#overview-play-label').textContent = 'Replay overview';
+  $('#overview-play-label').textContent = 'Replay video';
   overviewPlay.hidden = false;
 });
 
